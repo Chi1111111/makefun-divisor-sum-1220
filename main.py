@@ -105,7 +105,8 @@ def solve_text(text):
     nums = [int(t) for t in text.split()]
     if not nums:
         return ""
-    count = nums[0]
+    # First integer is the count; ignore any trailing values beyond it.
+    count = max(0, nums[0])
     values = nums[1:1 + count]
     return "\n".join(str(sigma(v)) for v in values) + "\n"
 
